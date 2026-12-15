@@ -1,0 +1,20 @@
+@triflare/libconsole 1.0.0
+Your library for logs, prompts, diagnostics, and loaders.
+
+Usage
+  libconsole <command> [options]
+
+Commands
+  build [options]            Build the project
+  deploy <target> [options]  Deploy to a target
+  init                       Scaffold a config file
+
+Options
+  -h, --help      Show help
+  -v, --version   Show version
+      --json      Emit NDJSON events
+      --quiet     Suppress non-essential output
+      --no-color  Disable color
+      --verbose   Include debug output
+
+Run "libconsole <command> --help" for command details.
