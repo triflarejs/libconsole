@@ -22,9 +22,6 @@
   },
   "license": "Apache-2.0",
   "author": "Triflare",
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
-  },
   "type": "module",
   "engines": {
     "node": ">=26.13.0"
