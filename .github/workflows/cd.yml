@@ -22,15 +22,14 @@ jobs:
     outputs:
       skip: ${{ steps.tokens.outputs.skip }}
     steps:
-      - name: Check release tokens
+      - name: Check release token
         id: tokens
         env:
           RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -z "$RELEASE_TOKEN" ] || [ -z "$NPM_TOKEN" ]; then
+          if [ -z "$RELEASE_TOKEN" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::RELEASE_TOKEN or NPM_TOKEN is not set; skipping Continuous Delivery."
+            echo "::notice::RELEASE_TOKEN is not set; skipping Continuous Delivery."
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
@@ -39,6 +38,11 @@ jobs:
     needs: preflight
     if: needs.preflight.outputs.skip != 'true'
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      id-token: write
     steps:
       - name: Checkout repository
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,7 +55,6 @@ jobs:
         with:
           node-version: '26'
           cache: npm
-          registry-url: 'https://registry.npmjs.org'
 
       - name: Install dependencies
         run: npm ci
@@ -69,7 +72,6 @@ jobs:
         if: steps.placeholders.outputs.skip != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: node scripts/release.mjs
 
   sync-down:
