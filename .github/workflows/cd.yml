@@ -100,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           CHANNEL="${CHANNEL#refs/heads/}"
-          helper="$(mktemp)"
+          helper="$(mktemp --suffix=.mjs)"
           case "$CHANNEL" in
             latest) targets="beta alpha" ;;
             beta) targets="alpha" ;;
@@ -131,7 +131,7 @@ jobs:
               continue
             fi
 
-            git show "origin/$CHANNEL:CHANGELOG.md" > "/tmp/changelog-$CHANNEL.md" || true
+            git show "origin/$CHANNEL:CHANGELOG.md" > "/tmp/changelog-$CHANNEL.md" 2>/dev/null || true
 
             git merge --no-ff --no-commit --allow-unrelated-histories \
               --strategy-option ours "origin/$CHANNEL"
