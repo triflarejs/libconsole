@@ -3,7 +3,7 @@
   src/cli.ts:12:24
      │
   10 │   import { parse } from './args'
-  11 │   import { log } from '@triflare/libconsole'
+  11 │   import { log } from '@triflarejs/libconsole'
   12 │   import { load } from './config'
      │                        ^^^^^^^^^^
      │

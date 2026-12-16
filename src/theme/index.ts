@@ -1,4 +1,4 @@
-// The `@triflare/libconsole/theme` entry point: tokens, roles, glyphs, depth, theme and style.
+// The `@triflarejs/libconsole/theme` entry point: tokens, roles, glyphs, depth, theme and style.
 export { ANSI16_CODES, createColorToken, hexToRgb, PALETTE } from './palette.ts';
 export type { Ansi16Name, ColorName, ColorToken } from './palette.ts';
 

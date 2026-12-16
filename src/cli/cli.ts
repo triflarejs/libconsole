@@ -30,7 +30,7 @@ export interface CliOptions {
   readonly defaultCommand?: string;
   // Printed after the command list in root help.
   readonly footer?: string;
-  // Root help header; default: branding.packageName, then '@triflare/libconsole'.
+  // Root help header; default: branding.packageName, then '@triflarejs/libconsole'.
   readonly packageName?: string;
   readonly mode?: OutputMode;
   // Explicit color depth, winning over the stdout probe and the environment. Default: resolve it.
@@ -199,7 +199,7 @@ export function createCli(options: CliOptions): Cli {
   const version = options.version ?? brand?.version ?? '';
   if (name === '') throw new TypeError('createCli requires a name (options.name or branding)');
   if (version === '') throw new TypeError('createCli requires a version (options.version or branding.version)');
-  const packageName = options.packageName ?? brand?.packageName ?? '@triflare/libconsole';
+  const packageName = options.packageName ?? brand?.packageName ?? '@triflarejs/libconsole';
   const description = options.description ?? brand?.tagline;
 
   const byName = new Map<string, Command>();

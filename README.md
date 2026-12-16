@@ -29,20 +29,20 @@ Terminal output in Node is fragmented: one package for logs, another for prompts
 The package is published to GitHub Packages. Point your `.npmrc` at the GitHub registry and authenticate with a token that has `read:packages`:
 
 ```ini
-{{scope}}:registry=https://npm.pkg.github.com
+@triflarejs:registry=https://npm.pkg.github.com
 //npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}
 ```
 
 Then install it:
 
 ```sh
-npm install @triflare/libconsole
+npm install @triflarejs/libconsole
 ```
 
 ## Quick start
 
 ```ts
-import { loader, log, prompt, summary } from '@triflare/libconsole';
+import { loader, log, prompt, summary } from '@triflarejs/libconsole';
 
 log.step('Build', { index: 1, total: 2 });
 

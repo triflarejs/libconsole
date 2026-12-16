@@ -1,4 +1,4 @@
-[38;2;167;139;250m@triflare/libconsole[0m [38;2;139;148;166m1.0.0[0m
+[38;2;167;139;250m@triflarejs/libconsole[0m [38;2;139;148;166m1.0.0[0m
 [38;2;231;234;240mYour library for logs, prompts, diagnostics, and loaders.[0m
 
 [38;2;167;139;250mUsage[0m

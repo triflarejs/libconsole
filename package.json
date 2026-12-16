@@ -1,5 +1,5 @@
 {
-  "name": "@triflare/libconsole",
+  "name": "@triflarejs/libconsole",
   "version": "1.0.0-alpha.1",
   "description": "Your library for logs, prompts, diagnostics, and loaders.",
   "keywords": [

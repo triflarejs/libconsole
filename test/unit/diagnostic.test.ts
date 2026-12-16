@@ -25,7 +25,7 @@ const SOURCE = [
   '//',
   '//',
   "  import { parse } from './args'",
-  "  import { log } from '@triflare/libconsole'",
+  "  import { log } from '@triflarejs/libconsole'",
   "  import { load } from './config'",
 ].join('\n');
 

@@ -85,9 +85,9 @@ test('every subpath imports in isolation after a local install', () => {
     npm(['install', '--no-save', '--no-audit', '--no-fund', '--ignore-scripts', join(directory, filename)], directory);
 
     const script = [
-      "await import('@triflare/libconsole');",
-      "await import('@triflare/libconsole/theme');",
-      "await import('@triflare/libconsole/cli');",
+      "await import('@triflarejs/libconsole');",
+      "await import('@triflarejs/libconsole/theme');",
+      "await import('@triflarejs/libconsole/cli');",
       "console.log('ok');",
     ].join(' ');
     const output = execFileSync(process.execPath, ['--input-type=module', '-e', script], {

@@ -51,7 +51,7 @@ const COMMANDS = [build, deploy, init];
 function context(columns: number, depth: 'none' | 'truecolor' = 'none'): HelpContext {
   return {
     name: 'libconsole',
-    packageName: '@triflare/libconsole',
+    packageName: '@triflarejs/libconsole',
     version: '1.0.0',
     description: TAGLINE,
     footer: undefined,
@@ -132,7 +132,7 @@ test('a package header splits before it overflows a very narrow terminal', () =>
   const header = lines.slice(0, 2);
 
   for (const line of header) expect(visibleWidth(line)).toBeLessThanOrEqual(24 - SPACING.rightMargin);
-  expect(lines).toContain('@triflare/libconsole');
+  expect(lines).toContain('@triflarejs/libconsole');
   expect(lines).toContain('1.0.0');
 });
 
@@ -173,7 +173,7 @@ test('root help keeps the plain text when no renderer is supplied', () => {
   const plain = rootHelp(context(80), COMMANDS).join('\n');
 
   expect(plain).not.toContain('\u001b[');
-  expect(plain).toContain('@triflare/libconsole 1.0.0');
+  expect(plain).toContain('@triflarejs/libconsole 1.0.0');
 });
 
 test('truecolor root help matches the fixture', () => {

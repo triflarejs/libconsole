@@ -1,4 +1,4 @@
-@triflare/libconsole 1.0.0
+@triflarejs/libconsole 1.0.0
 Your library for logs, prompts, diagnostics, and loaders.
 
 Usage

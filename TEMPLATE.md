@@ -7,8 +7,8 @@ Delete this file once the repository is configured.
 | Placeholder       | Meaning                           | Example                                    |
 | ----------------- | --------------------------------- | ------------------------------------------ |
 | `{{title}}`       | Display name                      | `Triflare LibConsole`                      |
-| `{{name}}`        | Package name, including its scope | `@triflare/libconsole`                     |
-| `{{scope}}`       | Just the npm scope                | `@triflare`                                |
+| `{{name}}`        | Package name, including its scope | `@triflarejs/libconsole`                   |
+| `{{scope}}`       | Just the npm scope                | `@triflarejs`                              |
 | `{{slug}}`        | Repository name                   | `libconsole`                               |
 | `{{owner}}`       | GitHub owner or organisation      | `triflarejs`                               |
 | `{{description}}` | One-line description              | `Your library for logs and prompts.`       |
