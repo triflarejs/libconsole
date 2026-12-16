@@ -1,3 +1,9 @@
+# [1.0.0-alpha.2](https://github.com/triflarejs/libconsole/compare/v1.0.0-alpha.1...v1.0.0-alpha.2) (2026-12-16)
+
+### Bug Fixes
+
+* replace [@triflare](https://github.com/triflare) with [@triflarejs](https://github.com/triflarejs) ([6a5671f](https://github.com/triflarejs/libconsole/commit/6a5671ff785fc33d78bb43d57351ed101c5f3c4c35a746c1692da274cd8a7e50))
+
 # 1.0.0-alpha.1 (2026-12-16)
 
 ### Features
