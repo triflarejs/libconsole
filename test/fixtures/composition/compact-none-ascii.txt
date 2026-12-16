@@ -1,0 +1,45 @@
+[compact · none · ascii]
+
+--- stdout ---
+* warmup complete
+v Installing dependencies
+  > [1/2] npm install
+  + 214 packages in 3.1s
++ Build complete · 1.42s
+  14 files · 0 errors · 2 warnings
++- Build report -------------+
+|  Files      14             |
+|  Errors      0             |
++----------------------------+
+Package         Size
+----------------------
+@triflare/core  187 kB
+------------------------------
+│ * Deploying to production
+│ +------------------+
+│ |  ok              |
+│ +------------------+
+--- stderr ---
+! warning W001: unused variable
+  src/a.ts:2:7
+     |
+   1 | import x from "y";
+   2 | const a = 1;
+     |       ^
+     |
+  = hint: remove the binding
+  = note: first introduced here
+> Compile
+* Resolved 214 packages (0ms)
++ Bundled 318 modules (120ms)
+> Compile complete
+> Linking
++ Linked
+o Configure deployment
+│ step 1 of 3
+│
+│
+> Ready to deploy
+--- prompt ---
+  Target
+  > production    Deploy to the live cluster

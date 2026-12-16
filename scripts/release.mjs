@@ -6,7 +6,8 @@ import { readFileSync } from 'node:fs';
 // "There is no previous release, the next release version is 1.0.0-beta.1"
 const NEXT_VERSION = /next release version is v?(\d+\.\d+\.\d+(?:[-+][0-9A-Za-z.+-]+)?)/i;
 // "npm error code E409" / "409 Conflict - PUT ...: package version already exists"
-const DUPLICATE_PUBLISH = /\bE409\b|EPUBLISHCONFLICT|409 Conflict|package version already exists/i;
+const DUPLICATE_PUBLISH =
+  /\bE409\b|EPUBLISHCONFLICT|409 Conflict|package version already exists|previously published versions/i;
 
 function run(command, args, { quiet = false } = {}) {
   return new Promise((resolve, reject) => {
@@ -26,22 +27,25 @@ function run(command, args, { quiet = false } = {}) {
   });
 }
 
-async function isPublished(name, version) {
+async function isPublished(name, version, registry) {
   try {
-    const { code, output } = await run('npm', ['view', `${name}@${version}`, 'version'], { quiet: true });
+    const { code, output } = await run('npm', ['view', `${name}@${version}`, 'version', '--registry', registry], {
+      quiet: true,
+    });
     return code === 0 && output.includes(version);
   } catch {
     return false;
   }
 }
 
-const { name } = JSON.parse(readFileSync('package.json', 'utf8'));
+const { name, publishConfig } = JSON.parse(readFileSync('package.json', 'utf8'));
+const registry = publishConfig?.registry ?? 'https://npm.pkg.github.com';
 
 const { code, output } = await run('npx', ['semantic-release']);
 if (code === 0) process.exit(0);
 
 const version = output.match(NEXT_VERSION)?.[1];
-if (!version || !DUPLICATE_PUBLISH.test(output) || !(await isPublished(name, version))) {
+if (!version || !DUPLICATE_PUBLISH.test(output) || !(await isPublished(name, version, registry))) {
   process.exit(code ?? 1);
 }
 

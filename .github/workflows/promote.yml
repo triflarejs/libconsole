@@ -64,7 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           git fetch --no-tags origin "+refs/heads/*:refs/remotes/origin/*"
-          helper="$(mktemp)"
+          helper="$(mktemp --suffix=.mjs)"
 
           for ref in HEAD origin/alpha origin/beta origin/latest; do
             if git show "$ref:scripts/merge-changelog.mjs" > "$helper" 2>/dev/null; then
@@ -81,7 +81,7 @@ jobs:
             exit 0
           fi
 
-          git show "origin/$TARGET:CHANGELOG.md" > "/tmp/changelog-$TARGET.md" || true
+          git show "origin/$TARGET:CHANGELOG.md" > "/tmp/changelog-$TARGET.md" 2>/dev/null || true
 
           git merge --no-ff --no-commit --allow-unrelated-histories \
             --strategy-option theirs "origin/$SOURCE"

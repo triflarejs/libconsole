@@ -1,0 +1,19 @@
+[json · ansi256 · unicode]
+
+--- stdout ---
+{"type":"log","ts":"1970-01-01T00:00:01.000Z","mode":"json","level":"info","message":"warmup complete"}
+{"type":"group","ts":"1970-01-01T00:00:01.000Z","mode":"json","title":"Installing dependencies","phase":"start"}
+{"type":"step","ts":"1970-01-01T00:00:01.000Z","mode":"json","message":"npm install","index":1,"total":2}
+{"type":"log","ts":"1970-01-01T00:00:01.000Z","mode":"json","level":"ok","message":"214 packages in 3.1s"}
+{"type":"group","ts":"1970-01-01T00:00:01.000Z","mode":"json","title":"Installing dependencies","phase":"end"}
+{"type":"diagnostic","ts":"1970-01-01T00:00:01.000Z","mode":"json","severity":"warning","code":"W001","message":"unused variable","location":{"file":"src/a.ts","line":2,"column":7,"length":1},"hint":"remove the binding","notes":["first introduced here"],"frame":["   │"," 1 │ import x from \"y\";"," 2 │ const a = 1;","   │       ^","   │"]}
+{"type":"summary","ts":"1970-01-01T00:00:01.000Z","mode":"json","ok":true,"durationMs":1420,"files":14,"errors":0,"warnings":2}
+{"type":"progress","ts":"1970-01-01T00:00:01.000Z","mode":"json","title":"Compile","message":"Resolved 214 packages","level":"info","elapsedMs":0}
+{"type":"progress","ts":"1970-01-01T00:00:01.120Z","mode":"json","title":"Compile","message":"Bundled 318 modules","level":"ok","elapsedMs":120}
+{"type":"log","ts":"1970-01-01T00:00:01.200Z","mode":"json","level":"info","message":"Compile complete"}
+{"type":"spinner","ts":"1970-01-01T00:00:01.200Z","mode":"json","message":"Linking","state":"start"}
+{"type":"spinner","ts":"1970-01-01T00:00:01.250Z","mode":"json","message":"Linked","state":"success"}
+--- stderr ---
+ERR_NON_INTERACTIVE: "Configure deployment" requires an interactive terminal.
+--- prompt ---
+ERR_NON_INTERACTIVE: "Target" requires an interactive terminal.

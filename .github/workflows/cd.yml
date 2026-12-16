@@ -15,6 +15,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  packages: write
 
 jobs:
   preflight:
@@ -26,11 +27,10 @@ jobs:
         id: tokens
         env:
           RELEASE_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
-          if [ -z "$RELEASE_TOKEN" ] || [ -z "$NPM_TOKEN" ]; then
+          if [ -z "$RELEASE_TOKEN" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
-            echo "::notice::RELEASE_TOKEN or NPM_TOKEN is not set; skipping Continuous Delivery."
+            echo "::notice::RELEASE_TOKEN is not set; skipping Continuous Delivery."
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
           fi
@@ -51,7 +51,7 @@ jobs:
         with:
           node-version: '26'
           cache: npm
-          registry-url: 'https://registry.npmjs.org'
+          registry-url: 'https://npm.pkg.github.com'
 
       - name: Install dependencies
         run: npm ci
@@ -69,7 +69,8 @@ jobs:
         if: steps.placeholders.outputs.skip != 'true'
         env:
           GITHUB_TOKEN: ${{ secrets.RELEASE_TOKEN }}
-          NPM_TOKEN: ${{ secrets.NPM_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NPM_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/release.mjs
 
   sync-down:
@@ -99,7 +100,7 @@ jobs:
         run: |
           set -euo pipefail
           CHANNEL="${CHANNEL#refs/heads/}"
-          helper="$(mktemp)"
+          helper="$(mktemp --suffix=.mjs)"
           case "$CHANNEL" in
             latest) targets="beta alpha" ;;
             beta) targets="alpha" ;;
@@ -130,7 +131,7 @@ jobs:
               continue
             fi
 
-            git show "origin/$CHANNEL:CHANGELOG.md" > "/tmp/changelog-$CHANNEL.md" || true
+            git show "origin/$CHANNEL:CHANGELOG.md" > "/tmp/changelog-$CHANNEL.md" 2>/dev/null || true
 
             git merge --no-ff --no-commit --allow-unrelated-histories \
               --strategy-option ours "origin/$CHANNEL"

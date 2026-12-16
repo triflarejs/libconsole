@@ -1,19 +1,30 @@
 {
-  "name": "{{name}}",
-  "version": "0.0.0",
-  "description": "{{description}}",
+  "name": "@triflarejs/libconsole",
+  "version": "1.0.0-beta.1",
+  "description": "Your library for logs, prompts, diagnostics, and loaders.",
   "keywords": [
+    "cli",
+    "terminal",
+    "console",
+    "logs",
+    "prompts",
+    "diagnostics",
+    "spinner",
+    "loader",
+    "wizard",
+    "ansi",
     "typescript",
-    "node",
-    "library",
-    "esm"
+    "node"
   ],
   "repository": {
     "type": "git",
-    "url": "{{repo_url}}.git"
+    "url": "https://github.com/triflarejs/libconsole.git"
   },
   "license": "Apache-2.0",
   "author": "Triflare",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "type": "module",
   "engines": {
     "node": ">=26.13.0"
@@ -24,6 +35,14 @@
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme/index.js"
+    },
+    "./cli": {
+      "types": "./dist/cli/index.d.ts",
+      "import": "./dist/cli/index.js"
     },
     "./package.json": "./package.json"
   },
@@ -38,10 +57,12 @@
     "prepublishOnly": "npm run check && npm test && npm run build",
     "typecheck": "tsc -p tsconfig.json",
     "test": "rs test",
+    "test:golden": "rs test test/golden",
     "lint": "rs lint",
     "format": "rs fmt",
     "format:check": "rs fmt --check",
-    "check": "rs check --type-check"
+    "check": "rs check --type-check",
+    "fixtures": "node scripts/generate-composition.ts"
   },
   "devDependencies": {
     "@semantic-release/changelog": "^8.0.0",
