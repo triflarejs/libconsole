@@ -27,25 +27,22 @@ function run(command, args, { quiet = false } = {}) {
   });
 }
 
-async function isPublished(name, version, registry) {
+async function isPublished(name, version) {
   try {
-    const { code, output } = await run('npm', ['view', `${name}@${version}`, 'version', '--registry', registry], {
-      quiet: true,
-    });
+    const { code, output } = await run('npm', ['view', `${name}@${version}`, 'version'], { quiet: true });
     return code === 0 && output.includes(version);
   } catch {
     return false;
   }
 }
 
-const { name, publishConfig } = JSON.parse(readFileSync('package.json', 'utf8'));
-const registry = publishConfig?.registry ?? 'https://npm.pkg.github.com';
+const { name } = JSON.parse(readFileSync('package.json', 'utf8'));
 
 const { code, output } = await run('npx', ['semantic-release']);
 if (code === 0) process.exit(0);
 
 const version = output.match(NEXT_VERSION)?.[1];
-if (!version || !DUPLICATE_PUBLISH.test(output) || !(await isPublished(name, version, registry))) {
+if (!version || !DUPLICATE_PUBLISH.test(output) || !(await isPublished(name, version))) {
   process.exit(code ?? 1);
 }
 
