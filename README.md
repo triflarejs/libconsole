@@ -1,6 +1,6 @@
 <div align="center">
 
-<p><img src="./assets/icon.svg" alt="Triflare LibConsole" width="96" height="96"></p>
+<p><img src="https://github.com/triflarejs/libconsole/raw/refs/heads/alpha/assets/icon.svg" alt="Triflare LibConsole" width="96" height="96"></p>
 
 # Triflare LibConsole
 
