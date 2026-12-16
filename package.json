@@ -1,6 +1,6 @@
 {
   "name": "@triflare/libconsole",
-  "version": "1.0.0",
+  "version": "1.0.0-alpha.1",
   "description": "Your library for logs, prompts, diagnostics, and loaders.",
   "keywords": [
     "cli",
