@@ -1,3 +1,13 @@
+# [1.1.0-alpha.1](https://github.com/triflarejs/libconsole/compare/v1.0.0...v1.1.0-alpha.1) (2026-12-16)
+
+### Bug Fixes
+
+* publish to npm, not GitHub Packages ([d49042f](https://github.com/triflarejs/libconsole/commit/d49042f4043bc17f34f9ab7f080f334c7a16123b31e6d47750250aaee8044832))
+
+### Features
+
+* add npm Trusted Publishing ([3fe3922](https://github.com/triflarejs/libconsole/commit/3fe3922e796da146f1c9e8348029efecd7ec9dc5a3272bdf6cc92d4b7ef065d2))
+
 # [1.1.0-beta.1](https://github.com/triflarejs/libconsole/compare/v1.0.0...v1.1.0-beta.1) (2026-12-16)
 
 ### Bug Fixes
