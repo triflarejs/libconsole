@@ -1,0 +1,30 @@
+[server · none · ascii]
+
+--- stdout ---
+1970-01-01T00:00:01.000Z  info   warmup complete
+1970-01-01T00:00:01.000Z  v Installing dependencies
+1970-01-01T00:00:01.000Z  step     [1/2] npm install
+1970-01-01T00:00:01.000Z  ok       214 packages in 3.1s
+1970-01-01T00:00:01.000Z  ok     Build complete (14 files, 0 errors, 2
+warnings) in 1.42s
++- Build report -------------+
+|  Files      14             |
+|  Errors      0             |
++----------------------------+
+Package         Size
+----------------------
+@triflare/core  187 kB
+------------------------------
+--- stderr ---
+1970-01-01T00:00:01.000Z  warn   src/a.ts:2:7  W001: unused variable
+  = hint: remove the binding
+  = note: first introduced here
+1970-01-01T00:00:01.000Z  info   > Compile
+1970-01-01T00:00:01.000Z  info   Resolved 214 packages (0ms)
+1970-01-01T00:00:01.120Z  ok     Bundled 318 modules (120ms)
+1970-01-01T00:00:01.200Z  info   Compile complete
+1970-01-01T00:00:01.200Z  step   > Linking
+1970-01-01T00:00:01.250Z  ok     + Linked
+ERR_NON_INTERACTIVE: "Configure deployment" requires an interactive terminal.
+--- prompt ---
+ERR_NON_INTERACTIVE: "Target" requires an interactive terminal.

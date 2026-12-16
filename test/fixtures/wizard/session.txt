@@ -1,0 +1,6 @@
+◇ Configure deployment
+│
+│  Target
+│  › production    Deploy to the live cluster
+│
+◆ Ready to deploy

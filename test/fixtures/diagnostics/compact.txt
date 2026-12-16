@@ -1,0 +1,11 @@
+✕ error TS2307: Cannot find module './config' or its corresponding type
+                declarations.
+  src/cli.ts:12:24
+     │
+  10 │   import { parse } from './args'
+  11 │   import { log } from '@triflarejs/libconsole'
+  12 │   import { load } from './config'
+     │                        ^^^^^^^^^^
+     │
+  = hint: Create "src/config.ts", or fix the import path.
+  = note: resolved from package.json "exports"

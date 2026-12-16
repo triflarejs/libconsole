@@ -1,0 +1,19 @@
+Usage
+  libconsole build [entry] [options]
+
+Build the project.
+
+Arguments
+  entry  Entry file (default: src/index.ts)
+
+Options
+  -o, --out string     Output directory (default: dist)
+  -m, --minify         Minify output (default: false)
+  -j, --jobs number    Parallel workers (default: 4)
+      --target string  Build target: es2020 | es2022 (default: es2022)
+      --define string  Define a compile-time constant (repeatable)
+  -h, --help           Show help
+
+Examples
+  libconsole build src/main.ts --out lib
+  libconsole build --define NODE_ENV=production --minify

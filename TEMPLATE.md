@@ -7,8 +7,8 @@ Delete this file once the repository is configured.
 | Placeholder       | Meaning                           | Example                                    |
 | ----------------- | --------------------------------- | ------------------------------------------ |
 | `{{title}}`       | Display name                      | `Triflare LibConsole`                      |
-| `{{name}}`        | Package name, including its scope | `@triflare/libconsole`                     |
-| `{{scope}}`       | Just the npm scope                | `@triflare`                                |
+| `{{name}}`        | Package name, including its scope | `@triflarejs/libconsole`                   |
+| `{{scope}}`       | Just the npm scope                | `@triflarejs`                              |
 | `{{slug}}`        | Repository name                   | `libconsole`                               |
 | `{{owner}}`       | GitHub owner or organisation      | `triflarejs`                               |
 | `{{description}}` | One-line description              | `Your library for logs and prompts.`       |
@@ -38,7 +38,7 @@ Set `latest` as the default branch in the repository settings.
 
 Create a GitHub fine-grained personal access token for this repository with `Contents: Read and write`, `Issues: Read and write` and `Pull requests: Read and write`, then save it as the repository secret `RELEASE_TOKEN`. Continuous Delivery uses it to push tags and the version bump, and to create the release page; Promote uses it so its push triggers Continuous Delivery on the target channel. The default `GITHUB_TOKEN` cannot trigger another workflow run.
 
-Create an npm access token and save it as the repository secret `NPM_TOKEN`. Continuous Delivery uses it to publish the package to npm.
+The package publishes to GitHub Packages. The package `name` must be scoped to the repository owner (`@{{owner}}/...`), which `package.json` already sets through `publishConfig.registry`. Continuous Delivery uses the built-in `GITHUB_TOKEN` with the `packages: write` permission, so no `NPM_TOKEN` secret is needed.
 
 ## 4. Cut the first release
 
