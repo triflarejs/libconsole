@@ -1,6 +1,6 @@
 {
   "name": "@triflarejs/libconsole",
-  "version": "1.0.0-alpha.2",
+  "version": "1.0.0-alpha.3",
   "description": "Your library for logs, prompts, diagnostics, and loaders.",
   "keywords": [
     "cli",

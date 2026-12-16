@@ -1,3 +1,9 @@
+# [1.0.0-alpha.3](https://github.com/triflarejs/libconsole/compare/v1.0.0-alpha.2...v1.0.0-alpha.3) (2026-12-16)
+
+### Bug Fixes
+
+* fix promote job ([9d29e9d](https://github.com/triflarejs/libconsole/commit/9d29e9d6280f12437d4bcbb0f957172e559d03e04a3b556ff13af025f582810b))
+
 # [1.0.0-alpha.2](https://github.com/triflarejs/libconsole/compare/v1.0.0-alpha.1...v1.0.0-alpha.2) (2026-12-16)
 
 ### Bug Fixes
