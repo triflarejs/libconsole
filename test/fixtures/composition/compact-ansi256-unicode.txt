@@ -1,0 +1,45 @@
+[compact · ansi256 · unicode]
+
+--- stdout ---
+[38;5;75m•[0m [38;5;75mwarmup complete[0m
+[38;5;141m▾ Installing dependencies[0m
+  [38;5;111m→[0m [38;5;245m[1/2][0m [38;5;111mnpm install[0m
+  [38;5;79m✓[0m [38;5;79m214 packages in 3.1s[0m
+[38;5;79m✓[0m [38;5;79mBuild complete[0m[38;5;245m · [0m[38;5;245m1.42s[0m
+  [38;5;245m14 files · 0 errors · 2 warnings[0m
+[38;5;237m╭[0m[38;5;237m─[0m [38;5;245mBuild report[0m [38;5;237m─────────────[0m[38;5;237m╮[0m
+[38;5;237m│[0m  Files      14             [38;5;237m│[0m
+[38;5;237m│[0m  Errors      0             [38;5;237m│[0m
+[38;5;237m╰────────────────────────────╯[0m
+[38;5;245mPackage       [0m  [38;5;245mSize[0m
+[38;5;237m──────────────────────[0m
+[38;5;254m@triflare/core[0m  [38;5;254m187 kB[0m
+[38;5;237m──────────────────────────────[0m
+[38;5;238m│[0m [38;5;75m•[0m [38;5;75mDeploying to production[0m
+[38;5;238m│[0m [38;5;237m╭──────────────────╮[0m
+[38;5;238m│[0m [38;5;237m│[0m  ok              [38;5;237m│[0m
+[38;5;238m│[0m [38;5;237m╰──────────────────╯[0m
+--- stderr ---
+[38;5;214m▲[0m [38;5;214mwarning[0m [38;5;253mW001[0m: unused variable
+  [38;5;245msrc/a.ts:2:7[0m
+  [38;5;240m   │[0m
+  [38;5;240m 1 │[0m import x from "y";
+  [38;5;240m 2 │[0m const a = 1;
+  [38;5;240m   │[0m       [38;5;214m^[0m
+  [38;5;240m   │[0m
+  [38;5;240m=[0m [38;5;245mhint: remove the binding[0m
+  [38;5;240m=[0m [38;5;245mnote: first introduced here[0m
+[38;5;111m→[0m [38;5;254mCompile[0m
+[38;5;75m•[0m [38;5;75mResolved 214 packages[0m ([38;5;245m0ms[0m)
+[38;5;79m✓[0m [38;5;79mBundled 318 modules[0m ([38;5;245m120ms[0m)
+[38;5;111m→[0m [38;5;111mCompile complete[0m
+[38;5;111m→[0m [38;5;111mLinking[0m
+[38;5;79m✓[0m [38;5;79mLinked[0m
+[38;5;141m◇[0m [38;5;141mConfigure deployment[0m
+[38;5;238m│[0m [38;5;245mstep 1 of 3[0m
+[38;5;238m│[0m
+[38;5;238m│[0m
+[38;5;79m◆[0m [38;5;79mReady to deploy[0m
+--- prompt ---
+  [38;5;254mTarget[0m
+  [1;38;5;183m›[0m [38;5;254mproduction[0m    [38;5;245mDeploy to the live cluster[0m

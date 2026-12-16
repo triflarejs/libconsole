@@ -1,0 +1,20 @@
+[38;2;167;139;250m@triflare/libconsole[0m [38;2;139;148;166m1.0.0[0m
+[38;2;231;234;240mYour library for logs, prompts, diagnostics, and loaders.[0m
+
+[38;2;167;139;250mUsage[0m
+  [38;2;167;139;250mlibconsole[0m[38;2;229;231;235m <command>[0m[38;2;139;148;166m [options][0m
+
+[38;2;167;139;250mCommands[0m
+  [38;2;229;231;235mbuild[0m[38;2;139;148;166m [options][0m            [38;2;231;234;240mBuild the project[0m
+  [38;2;229;231;235mdeploy[0m[38;2;139;148;166m <target>[0m[38;2;139;148;166m [options][0m  [38;2;231;234;240mDeploy to a target[0m
+  [38;2;229;231;235minit[0m                       [38;2;231;234;240mScaffold a config file[0m
+
+[38;2;167;139;250mOptions[0m
+  [38;2;139;148;166m-h, [0m[38;2;229;231;235m--help[0m      [38;2;231;234;240mShow help[0m
+  [38;2;139;148;166m-v, [0m[38;2;229;231;235m--version[0m   [38;2;231;234;240mShow version[0m
+  [38;2;139;148;166m    [0m[38;2;229;231;235m--json[0m      [38;2;231;234;240mEmit NDJSON events[0m
+  [38;2;139;148;166m    [0m[38;2;229;231;235m--quiet[0m     [38;2;231;234;240mSuppress non-essential output[0m
+  [38;2;139;148;166m    [0m[38;2;229;231;235m--no-color[0m  [38;2;231;234;240mDisable color[0m
+  [38;2;139;148;166m    [0m[38;2;229;231;235m--verbose[0m   [38;2;231;234;240mInclude debug output[0m
+
+[38;2;90;99;115mRun "libconsole <command> --help" for command details.[0m
