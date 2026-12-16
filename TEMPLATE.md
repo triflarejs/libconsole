@@ -38,7 +38,7 @@ Set `latest` as the default branch in the repository settings.
 
 Create a GitHub fine-grained personal access token for this repository with `Contents: Read and write`, `Issues: Read and write` and `Pull requests: Read and write`, then save it as the repository secret `RELEASE_TOKEN`. Continuous Delivery uses it to push tags and the version bump, and to create the release page; Promote uses it so its push triggers Continuous Delivery on the target channel. The default `GITHUB_TOKEN` cannot trigger another workflow run.
 
-The package publishes to GitHub Packages. The package `name` must be scoped to the repository owner (`@{{owner}}/...`), which `package.json` already sets through `publishConfig.registry`. Continuous Delivery uses the built-in `GITHUB_TOKEN` with the `packages: write` permission, so no `NPM_TOKEN` secret is needed.
+Continuous Delivery publishes to npm with Trusted Publishing (OpenID Connect), so no npm token is needed. npm only lets you add a trusted publisher to a package that already exists, so publish the first version by hand: run `npm login`, then `npm publish --access public`. Next, open the package settings on npmjs.com, go to **Trusted Publisher**, choose **GitHub Actions**, and enter the organization or user, the repository name and the workflow file `cd.yml`. Allow the **Publish** action (not only staging), because Continuous Delivery runs `npm publish` directly. Create the trusted publisher shortly before a release: an unused setup expires after two days.
 
 ## 4. Cut the first release
 

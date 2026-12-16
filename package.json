@@ -1,6 +1,6 @@
 {
   "name": "@triflarejs/libconsole",
-  "version": "1.0.0",
+  "version": "1.1.0-beta.1",
   "description": "Your library for logs, prompts, diagnostics, and loaders.",
   "keywords": [
     "cli",
@@ -22,9 +22,6 @@
   },
   "license": "Apache-2.0",
   "author": "Triflare",
-  "publishConfig": {
-    "registry": "https://npm.pkg.github.com"
-  },
   "type": "module",
   "engines": {
     "node": ">=26.13.0"
