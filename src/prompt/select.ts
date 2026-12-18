@@ -83,7 +83,8 @@ function checkRow(ui: Ui, option: SelectOption<unknown>, marker: string, checked
   const padding = ' '.repeat(Math.max(0, labelWidth - visibleWidth(label)));
   const hint = option.hint === undefined ? '' : `    ${ui.style(option.hint, 'muted')}`;
   const why = reason === undefined || reason === '' ? '' : `    ${ui.style(`(${reason})`, 'muted')}`;
-  return `${indentOf(ui)}${ui.style(marker, 'prompt')} ${check} ${ui.style(label, role)}${padding}${hint}${why}`.trimEnd();
+  const head = `${indentOf(ui)}${ui.style(marker, 'prompt')} ${check}`;
+  return `${head} ${ui.style(label, role)}${padding}${hint}${why}`.trimEnd();
 }
 
 function indicatorRows(ui: Ui, from: number, to: number, count: number): { top?: string; bottom?: string } {

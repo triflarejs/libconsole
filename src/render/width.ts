@@ -1,5 +1,16 @@
 import { escapeLengthAt } from './ansi.ts';
 
+// Terminal width: an explicit value, COLUMNS from the environment, then 80 columns.
+export function resolveColumns(
+  value: number | undefined,
+  env: Readonly<Record<string, string | undefined>> = process.env,
+): number {
+  if (value !== undefined && Number.isFinite(value) && value > 0) return Math.trunc(value);
+  const fromEnv = Number(env['COLUMNS']);
+  if (Number.isFinite(fromEnv) && fromEnv > 0) return Math.trunc(fromEnv);
+  return 80;
+}
+
 /**
  * Display width of a string, in terminal columns.
  *

@@ -12,11 +12,11 @@ export function getReporter(): Reporter {
 }
 
 /**
- * Replaces the default reporter (spec §3.1). Process-global: libraries should create
- * their own reporter instead.
+ * Merges options into the default reporter; with no options it resets the defaults
+ * (spec §3.1). Process-global: libraries should create their own reporter instead.
  */
-export function configure(next: Partial<ReporterOptions> = {}): void {
-  options = { ...options, ...next };
+export function configure(next?: Partial<ReporterOptions>): void {
+  options = next === undefined ? {} : { ...options, ...next };
   current = null;
 }
 
@@ -30,10 +30,4 @@ export function getMode(): OutputMode {
 
 export function isInteractive(): boolean {
   return getReporter().interactive;
-}
-
-// Test-only: drop every override and the cached reporter.
-export function resetConfiguration(): void {
-  options = {};
-  current = null;
 }

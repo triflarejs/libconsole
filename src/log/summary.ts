@@ -106,7 +106,8 @@ export function composeSummary(stats: SummaryStats, context: SummaryContext): st
   const layout = layoutSummary(stats, { columns: context.renderer.columns, glyphs: context.glyphs });
   const role = layout.ok ? 'ok' : 'error';
   const { style } = context;
-  const head = `${style(layout.glyph, role)}${' '.repeat(layout.markerWidth - visibleWidth(layout.glyph))}${style(layout.message, role)}`;
+  const gap = ' '.repeat(layout.markerWidth - visibleWidth(layout.glyph));
+  const head = `${style(layout.glyph, role)}${gap}${style(layout.message, role)}`;
   const duration = style.muted(layout.duration);
   const separator = style.muted(' · ');
   const lines: string[] = [];
@@ -155,9 +156,9 @@ export function createSummary(context: SummaryContext): (stats: SummaryStats) =>
     }
 
     // Quiet only reports failures.
-    if (renderer.mode === 'quiet' && ok && (stats.errors ?? 0) === 0) return;
+    if (renderer.policy.quiet && ok && (stats.errors ?? 0) === 0) return;
 
-    if (renderer.mode === 'server') {
+    if (renderer.policy.server) {
       const counters = [
         stats.files === undefined ? undefined : plural(stats.files, 'file'),
         stats.errors === undefined ? undefined : plural(stats.errors, 'error'),

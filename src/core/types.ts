@@ -32,9 +32,6 @@ export type SemanticRole =
 // Every mode in declaration order; used by mode resolution and validation.
 export const OUTPUT_MODES: readonly OutputMode[] = ['compact', 'guided', 'json', 'quiet', 'server'];
 
-// Every log level in declaration order (also the server-mode level column order).
-export const LOG_LEVELS: readonly LogLevel[] = ['debug', 'info', 'ok', 'warn', 'error', 'step'];
-
 // Every semantic role in declaration order; the theme table must cover all of them.
 export const SEMANTIC_ROLES: readonly SemanticRole[] = [
   'text',
@@ -56,9 +53,7 @@ export const SEMANTIC_ROLES: readonly SemanticRole[] = [
 // Every text attribute in canonical emission order (attributes always precede the color code).
 export const ATTRS: readonly Attr[] = ['bold', 'dim', 'italic', 'underline', 'inverse', 'strikethrough'];
 
-/**
- * A stream error, typed structurally so the published declarations never require `@types/node`.
- */
+/** A stream error, typed structurally so the published declarations never require `@types/node`. */
 export interface StreamError extends Error {
   readonly code?: string;
 }

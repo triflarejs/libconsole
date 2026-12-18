@@ -19,6 +19,12 @@ export interface ModePolicy {
   readonly json: boolean;
   // The loader's rolling window is live; otherwise it degrades to one line per entry.
   readonly liveWindow: boolean;
+  // One line per event with a timestamp and level column.
+  readonly server: boolean;
+  // Only warnings, errors and failing summaries survive.
+  readonly quiet: boolean;
+  // An empty line separates wizard blocks.
+  readonly blockGap: boolean;
 }
 
 const ALL_LEVELS: readonly LogLevel[] = ['debug', 'info', 'ok', 'warn', 'error', 'step'];
@@ -33,6 +39,9 @@ export const MODE_POLICIES: Readonly<Record<OutputMode, ModePolicy>> = {
     keep: ALL_LEVELS,
     json: false,
     liveWindow: true,
+    server: false,
+    quiet: false,
+    blockGap: false,
   },
   guided: {
     name: 'guided',
@@ -43,6 +52,9 @@ export const MODE_POLICIES: Readonly<Record<OutputMode, ModePolicy>> = {
     keep: ALL_LEVELS,
     json: false,
     liveWindow: true,
+    server: false,
+    quiet: false,
+    blockGap: true,
   },
   json: {
     name: 'json',
@@ -53,6 +65,9 @@ export const MODE_POLICIES: Readonly<Record<OutputMode, ModePolicy>> = {
     keep: ALL_LEVELS,
     json: true,
     liveWindow: false,
+    server: false,
+    quiet: false,
+    blockGap: false,
   },
   quiet: {
     name: 'quiet',
@@ -64,6 +79,9 @@ export const MODE_POLICIES: Readonly<Record<OutputMode, ModePolicy>> = {
     keep: ['warn', 'error'],
     json: false,
     liveWindow: false,
+    server: false,
+    quiet: true,
+    blockGap: false,
   },
   server: {
     name: 'server',
@@ -74,6 +92,9 @@ export const MODE_POLICIES: Readonly<Record<OutputMode, ModePolicy>> = {
     keep: ALL_LEVELS,
     json: false,
     liveWindow: false,
+    server: true,
+    quiet: false,
+    blockGap: false,
   },
 };
 
@@ -95,8 +116,6 @@ export interface ResolveModeInput {
   readonly mode?: OutputMode;
   // Environment to read; defaults to `process.env`.
   readonly env?: Readonly<Record<string, string | undefined>>;
-  // Whether the output stream is a terminal; defaults to `process.stdout.isTTY`.
-  readonly isTTY?: boolean;
 }
 
 /**
@@ -106,11 +125,10 @@ export interface ResolveModeInput {
  * 2. `LIBCONSOLE_MODE` — invalid values are ignored, never fatal
  * 3. CLI flags (`--json`, `--quiet`), applied by `cli.run()` after this function
  * 4. `LIBCONSOLE_SERVER === '1'` → `server`
- * 5. `!isTTY` → `compact`
- * 6. otherwise → `compact`
+ * 5. otherwise → `compact`
  *
- * Steps 5 and 6 agree on purpose: `compact` is the floor of the ladder, so a piped
- * stdout and an interactive one start from the same mode.
+ * `compact` is the floor of the ladder, so a piped stdout and an interactive one
+ * start from the same mode.
  */
 export function resolveMode(input: ResolveModeInput = {}): OutputMode {
   if (input.mode !== undefined) return input.mode;

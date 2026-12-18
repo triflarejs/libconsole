@@ -64,7 +64,7 @@ export function createLogger(context: LoggerContext, depth = 0): Logger {
   const unit = theme.spacing.unit;
   const gap = theme.spacing.glyphGap;
   const json = renderer.policy.json;
-  const server = renderer.mode === 'server';
+  const server = renderer.policy.server;
 
   function indentFor(options: LogOptions): string {
     return ' '.repeat(unit * (depth + (options.indent ?? 0)));

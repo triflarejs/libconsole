@@ -312,7 +312,7 @@ export function createCli(options: CliOptions): Cli {
     // A prompt or wizard may already have rendered the cancellation line.
     if (takeCancellationRendered()) return;
     // Quiet keeps warnings and errors only; exit 130 is the signal.
-    if (reporter.mode === 'quiet') return;
+    if (reporter.renderer.policy.quiet) return;
     const glyph = reporter.glyphs.glyphs.error;
     reporter.renderer.commit('plain', `${reporter.style(glyph, 'muted')} ${reporter.style(message, 'muted')}`, {
       stream: 'err',
