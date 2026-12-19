@@ -1,8 +1,7 @@
+import type { TimerApi } from '../render/scheduler.ts';
+
 // The only timer surface progress components use (spec §3.4, guarantee: no timers survive finish).
-export interface ProgressTimers {
-  setTimeout(callback: () => void, ms: number): unknown;
-  clearTimeout(handle: unknown): void;
-}
+export type ProgressTimers = TimerApi;
 
 export const SYSTEM_TIMERS: ProgressTimers = Object.freeze({
   setTimeout(callback: () => void, ms: number): unknown {
@@ -15,5 +14,3 @@ export const SYSTEM_TIMERS: ProgressTimers = Object.freeze({
     clearTimeout(handle as ReturnType<typeof setTimeout>);
   },
 });
-
-export type ProgressTimerApi = ProgressTimers;

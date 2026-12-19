@@ -38,15 +38,6 @@ export interface WizardContext {
   readonly theme: Theme;
 }
 
-/**
- * A guided block: an opening bookend, an open rail, and a closing bookend (spec §3.6).
- *
- * The wizard never renders child content. It writes its bookends, opens/closes the rail
- * and lets the renderer prefix every line in between — prompts, logs, boxes, loaders.
- *
- * Bookends use the same one-space glyph gap as log lines. The rail is closed before the
- * closing line, so a bookend is never prefixed itself.
- */
 /** The module-level wizard, bound to the default reporter. */
 export const wizard: Wizard = {
   get state(): WizardState {
@@ -60,10 +51,18 @@ export const wizard: Wizard = {
   cancel: (message) => getReporter().wizard.cancel(message),
 };
 
+/**
+ * A guided block: an opening bookend, an open rail, and a closing bookend (spec §3.6).
+ *
+ * The wizard never renders child content. It writes its bookends, opens/closes the rail
+ * and lets the renderer prefix every line in between — prompts, logs, boxes, loaders.
+ *
+ * Bookends use the same one-space glyph gap as log lines. The rail is closed before the
+ * closing line, so a bookend is never prefixed itself.
+ */
 export function createWizard(context: WizardContext): Wizard {
   const { renderer, style, glyphs, theme } = context;
   const gap = ' '.repeat(Math.max(1, theme.spacing.glyphGap));
-  const guided = renderer.mode === 'guided';
 
   let state: WizardState = 'idle';
   let title: string | undefined;
@@ -81,7 +80,7 @@ export function createWizard(context: WizardContext): Wizard {
   }
 
   function blockGap(): void {
-    if (!guided) return;
+    if (!renderer.policy.blockGap) return;
     for (let index = 0; index < Math.max(0, theme.spacing.blockGap); index += 1) {
       renderer.commit('plain', '', { stream: 'err' });
     }

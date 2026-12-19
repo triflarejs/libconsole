@@ -108,7 +108,7 @@ export function createDiagnostic(context: DiagnosticContext): Diagnostic {
   const { renderer, style, glyphs, theme } = context;
   const env = context.env ?? process.env;
   const json = renderer.policy.json;
-  const server = renderer.mode === 'server';
+  const server = renderer.policy.server;
   const framesInServer = env['LIBCONSOLE_FRAMES'] === '1';
   const indent = indentOf(theme);
 

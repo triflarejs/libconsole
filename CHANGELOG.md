@@ -1,4 +1,4 @@
-# [1.1.0](https://github.com/triflarejs/libconsole/compare/v1.0.0...v1.1.0) (2026-12-16)
+# [1.1.0-alpha.1](https://github.com/triflarejs/libconsole/compare/v1.0.0...v1.1.0-alpha.1) (2026-12-16)
 
 ### Bug Fixes
 

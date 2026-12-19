@@ -13,15 +13,15 @@
 [38;5;237m│[0m  ok              [38;5;237m│[0m
 [38;5;237m╰──────────────────╯[0m
 --- stderr ---
-[38;5;214m▲[0m [38;5;214mwarning[0m [38;5;253mW001[0m: unused variable
+[38;5;179m▲[0m [38;5;179mwarning[0m [38;5;189mW001[0m: unused variable
   [38;5;245msrc/a.ts:2:7[0m
   [38;5;240m   │[0m
   [38;5;240m 1 │[0m import x from "y";
   [38;5;240m 2 │[0m const a = 1;
-  [38;5;240m   │[0m       [38;5;214m^[0m
+  [38;5;240m   │[0m       [38;5;179m^[0m
   [38;5;240m   │[0m
   [38;5;240m=[0m [38;5;245mhint: remove the binding[0m
   [38;5;240m=[0m [38;5;245mnote: first introduced here[0m
 --- prompt ---
   [38;5;254mTarget[0m
-  [1;38;5;183m›[0m [38;5;254mproduction[0m    [38;5;245mDeploy to the live cluster[0m
+  [1;38;5;116m›[0m [38;5;254mproduction[0m    [38;5;245mDeploy to the live cluster[0m

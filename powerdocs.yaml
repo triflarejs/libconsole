@@ -1,0 +1,28 @@
+# Settings for the docs build.
+content:
+  dir: docs
+output:
+  dir: docs-dist
+  basePath: /
+site:
+  # Set this to the deployed origin to get a sitemap and absolute URLs.
+  url: null
+  nav:
+    - /
+    - title: Guides
+      items:
+        - /modes
+        - /reporter
+        - /logging
+        - /progress
+        - /prompts
+        - /wizard
+        - /diagnostics
+        - /layout
+        - /theme
+        - /cli
+    - title: Reference
+      items:
+        - /reference
+search:
+  enabled: true

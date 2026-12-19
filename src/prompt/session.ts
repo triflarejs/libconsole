@@ -6,10 +6,10 @@ import { CANCEL, noteCancellationRendered } from './cancel.ts';
 import type { Cancel } from './cancel.ts';
 import { KeypressDecoder, isCancelKey } from './keys.ts';
 import type { KeyEvent } from './keys.ts';
+import type { Validate } from './types.ts';
 import { cancelledRow, clipRow } from './ui.ts';
 import type { PromptView, Ui } from './ui.ts';
 
-// The smallest readable surface a prompt needs. `process.stdin` satisfies it.
 // How long a lone ESC waits for the rest of a sequence before it counts as the escape key.
 const ESCAPE_DELAY_MS = 20;
 
@@ -23,6 +23,7 @@ const ESCAPE_TIMERS: ProgressTimers = {
   },
 };
 
+// The smallest readable surface a prompt needs. `process.stdin` satisfies it.
 export interface ReadableLike {
   readonly isTTY?: boolean;
   setRawMode?(mode: boolean): unknown;
@@ -140,8 +141,8 @@ export function createKeySource(input: ReadableLike, decoder: KeypressDecoder): 
 
 export interface SessionOptions {
   readonly input: ReadableLike;
-  // Owns the prompt rows on screen (live block, or a no-op view on a non-TTY stream).
-  readonly view: PromptView;
+  // Owns the prompt rows on screen; null on a non-TTY stream, where only the final rows print.
+  readonly view: PromptView | null;
   // Writes the final rows; the caller routes this through the renderer so the rail applies.
   readonly print: (rows: readonly string[]) => void;
   readonly width: number;
@@ -185,7 +186,7 @@ export function createSession(options: SessionOptions): Session {
     width: options.width,
   };
 
-  const view: PromptView = options.view;
+  const view: PromptView | null = options.view;
   const keys = createKeySource(options.input, new KeypressDecoder());
   let finished = false;
   let cancelled = false;
@@ -216,13 +217,13 @@ export function createSession(options: SessionOptions): Session {
     },
     paint(rows: readonly string[], cursor?: CursorPosition): void {
       if (finished) return;
-      view.paint(rows.map((row) => clipRow(ui, row)));
-      if (cursor !== undefined) view.placeCursor(cursor.row, Math.max(0, Math.min(cursor.column, ui.width)));
+      view?.paint(rows.map((row) => clipRow(ui, row)));
+      if (cursor !== undefined) view?.placeCursor(cursor.row, Math.max(0, Math.min(cursor.column, ui.width)));
     },
     finish(rows: readonly string[]): void {
       if (finished) return;
       finished = true;
-      view.close();
+      view?.close();
       options.print(rows);
     },
     cancel(): void {
@@ -230,7 +231,7 @@ export function createSession(options: SessionOptions): Session {
       cancelled = true;
       if (options.quiet === true) {
         finished = true;
-        view.close();
+        view?.close();
         return;
       }
       noteCancellationRendered();
@@ -238,7 +239,7 @@ export function createSession(options: SessionOptions): Session {
     },
     dispose(): void {
       keys.dispose();
-      view.close();
+      view?.close();
       try {
         options.input.setRawMode?.(false);
       } catch {
@@ -284,8 +285,6 @@ export function startTick(timers: ProgressTimers, interval: number, repaint: () 
   };
 }
 
-export type Validator<T> = (value: T) => true | string | Promise<true | string>;
-
 export interface ValidationHooks {
   // Shown while the validation is in flight: spinner frame next to the marker.
   start(): void;
@@ -300,7 +299,7 @@ export interface ValidationHooks {
  */
 export async function runValidation<T>(
   session: Session,
-  validate: Validator<T>,
+  validate: Validate<T>,
   value: T,
   hooks: ValidationHooks,
 ): Promise<true | string | Cancel> {

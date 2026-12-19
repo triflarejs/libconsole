@@ -161,7 +161,7 @@ test('debug is gated by the debug flag, not by the mode', () => {
 test('a styled logger emits one open and one reset per segment', () => {
   const { out, log } = setup({ depth: 'ansi256' });
   log.info('x');
-  expect(out.text()).toBe('\x1b[38;5;75m•\x1b[0m \x1b[38;5;75mx\x1b[0m\n');
+  expect(out.text()).toBe('\x1b[38;5;74m•\x1b[0m \x1b[38;5;74mx\x1b[0m\n');
 });
 
 test('json mode emits step and log events instead of lines', () => {

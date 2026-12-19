@@ -84,12 +84,6 @@ export function tailFit(text: string, width: number): string {
   return `…${out}`;
 }
 
-// The value as the answer line shows it: tail-fitted to the space after the marker.
-export function displayValue(ui: Ui, text: string): string {
-  const trimmed = text.trimEnd();
-  return displayValueAt(ui, trimmed, [...trimmed].length).text;
-}
-
 export interface CaretView {
   readonly text: string;
   // Visible columns from the start of the value to the caret.
@@ -146,16 +140,3 @@ export function createPromptView(output: WritableLike, columns: number): PromptV
     },
   };
 }
-
-// A prompt rendered into a non-TTY stream: nothing is painted, only the final rows are written.
-export const QUIET_VIEW: PromptView = {
-  paint(): void {
-    // no terminal to repaint
-  },
-  placeCursor(): void {
-    // no cursor to place
-  },
-  close(): void {
-    // nothing was painted
-  },
-};
