@@ -16,7 +16,7 @@ import { getRail } from './rail.ts';
 import { installSignals } from './signals.ts';
 import type { SignalHandle } from './signals.ts';
 import { truncate } from './truncate.ts';
-import { expandTabs, splitClusters, visibleWidth } from './width.ts';
+import { expandTabs, resolveColumns, splitClusters, visibleWidth } from './width.ts';
 
 export interface CommitOptions {
   readonly stream?: 'out' | 'err';
@@ -81,13 +81,6 @@ interface OpenLive {
 
 function isEpipe(error: unknown): boolean {
   return typeof error === 'object' && error !== null && (error as StreamError).code === 'EPIPE';
-}
-
-function resolveColumns(value: number | undefined, env: Readonly<Record<string, string | undefined>>): number {
-  if (value !== undefined && Number.isFinite(value) && value > 0) return Math.trunc(value);
-  const fromEnv = Number(env['COLUMNS']);
-  if (Number.isFinite(fromEnv) && fromEnv > 0) return Math.trunc(fromEnv);
-  return 80;
 }
 
 export function createRenderer(options: RendererOptions = {}): Renderer {

@@ -15,20 +15,20 @@ test('depth none is the identity transform', () => {
 
 test('a role emits its attrs then its color', () => {
   const at256 = createStyle({ depth: 'ansi256' });
-  expect(at256.error('x')).toBe(`\x1b[1;38;5;203mx${RESET}`);
-  expect(at256.info('x')).toBe(`\x1b[38;5;75mx${RESET}`);
-  expect(at256.debug('x')).toBe(`\x1b[2;38;5;242mx${RESET}`);
+  expect(at256.error('x')).toBe(`\x1b[1;38;5;167mx${RESET}`);
+  expect(at256.info('x')).toBe(`\x1b[38;5;74mx${RESET}`);
+  expect(at256.debug('x')).toBe(`\x1b[2;38;5;66mx${RESET}`);
 });
 
 test('the same role renders at every depth', () => {
   expect(createStyle({ depth: 'ansi16' }).error('x')).toBe(`\x1b[1;91mx${RESET}`);
-  expect(createStyle({ depth: 'truecolor' }).error('x')).toBe(`\x1b[1;38;2;248;113;113mx${RESET}`);
+  expect(createStyle({ depth: 'truecolor' }).error('x')).toBe(`\x1b[1;38;2;229;107;107mx${RESET}`);
 });
 
 test('an explicit style emits exactly one open and one reset', () => {
   const style = createStyle({ depth: 'ansi256' });
   const out = style('x', 'error', 'bold');
-  expect(out.match(SGR)).toEqual(['\x1b[1;38;5;203m', RESET]);
+  expect(out.match(SGR)).toEqual(['\x1b[1;38;5;167m', RESET]);
 });
 
 test('token order is stable and repeated tokens are deduped', () => {
@@ -64,6 +64,6 @@ test('nesting keeps the inner value self-contained', () => {
   const style = createStyle({ depth: 'ansi256' });
   const nested = style.bold(style.info('note'));
   expect(nested.startsWith('\x1b[1m')).toBe(true);
-  expect(nested).toContain(`\x1b[38;5;75mnote${RESET}`);
+  expect(nested).toContain(`\x1b[38;5;74mnote${RESET}`);
   expect(nested.endsWith(RESET)).toBe(true);
 });

@@ -19,7 +19,7 @@ import type { MultiSelectPromptOptions, SelectPromptOptions } from './select.ts'
 import { createSession } from './session.ts';
 import type { PromptStream, ReadableLike, Session } from './session.ts';
 import { promptText } from './text.ts';
-import { createPromptView, QUIET_VIEW } from './ui.ts';
+import { createPromptView } from './ui.ts';
 import type { PromptView } from './ui.ts';
 import type { TextPromptOptions } from './text.ts';
 
@@ -53,10 +53,6 @@ function isCi(env: Readonly<Record<string, string | undefined>>): boolean {
   return value !== undefined && value !== '' && value !== 'false';
 }
 
-/**
- * The non-interactive matrix (spec §3.6): `json` and `server` always throw, and every other
- * mode needs a TTY — even quiet. CI counts as non-interactive even behind a pseudo-TTY.
- */
 /** The module-level prompt API, bound to the default reporter. */
 export const prompt: PromptApi = {
   text: (options) => getReporter().prompt.text(options),
@@ -66,6 +62,10 @@ export const prompt: PromptApi = {
   multiselect: (options) => getReporter().prompt.multiselect(options),
 };
 
+/**
+ * The non-interactive matrix (spec §3.6): `json` and `server` always throw, and every other
+ * mode needs a TTY — even quiet. CI counts as non-interactive even behind a pseudo-TTY.
+ */
 export function assertInteractive(context: PromptContext, input: ReadableLike, message: string): void {
   const env = context.env ?? process.env;
   if (getModePolicy(context.renderer.mode).prompts === 'throw' || isCi(env) || input.isTTY !== true) {
@@ -79,14 +79,14 @@ export function createPrompt(context: PromptContext): PromptApi {
 
   // The renderer owns the rail, so prompt rows go through it whenever it owns the stream.
   function surfaceFor(output: WritableLike): {
-    readonly view: PromptView;
+    readonly view: PromptView | null;
     readonly print: (rows: readonly string[]) => void;
   } {
     const owned = output === context.renderer.stderr;
 
     if (output.isTTY !== true) {
       return {
-        view: QUIET_VIEW,
+        view: null,
         print: owned
           ? (rows) => {
               context.renderer.block([...rows], { stream: 'err' });
@@ -139,7 +139,7 @@ export function createPrompt(context: PromptContext): PromptApi {
       style: context.style,
       glyphs: context.glyphs,
       rail,
-      quiet: context.renderer.mode === 'quiet',
+      quiet: context.renderer.policy.quiet,
     });
   }
 

@@ -1,5 +1,5 @@
 import { getRail } from '../render/rail.ts';
-import { visibleWidth } from '../render/width.ts';
+import { resolveColumns as resolveWidth, visibleWidth } from '../render/width.ts';
 import { style } from '../theme/style.ts';
 import type { GlyphSet } from '../theme/glyphs.ts';
 import { theme } from '../theme/theme.ts';
@@ -31,12 +31,7 @@ export function createLayoutContext(context: Partial<LayoutContext> = {}): Layou
 // Defaults to stdout, then COLUMNS, then 80: layout must never depend on a real TTY,
 // and a piped run should still honor the width the caller asked for.
 export function resolveColumns(columns?: number): number {
-  if (columns !== undefined && Number.isFinite(columns) && columns > 0) return Math.trunc(columns);
-  const fromStdout = process.stdout.columns;
-  if (fromStdout !== undefined && Number.isFinite(fromStdout) && fromStdout > 0) return Math.trunc(fromStdout);
-  const fromEnv = Number(process.env['COLUMNS']);
-  if (Number.isFinite(fromEnv) && fromEnv > 0) return Math.trunc(fromEnv);
-  return 80;
+  return resolveWidth(columns ?? process.stdout.columns);
 }
 
 // The renderer applies the ambient rail. Builders prefix only on an explicit `rail: true`,

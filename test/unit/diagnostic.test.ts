@@ -238,7 +238,7 @@ test('the gutter is faint and only the carets take the severity color', () => {
   const raw = err.text();
   expect(stripAnsi(raw).replace(/\n$/, '')).toBe(readFixture('../fixtures/diagnostics/compact.txt'));
   expect(raw).toContain('\x1b[38;5;240m'); // faint gutter
-  expect(raw).toContain('\x1b[1;38;5;203m^^^^^^^^^^\x1b[0m'); // error role, bold
+  expect(raw).toContain('\x1b[1;38;5;167m^^^^^^^^^^\x1b[0m'); // error role, bold
 });
 
 test('a diagnostic without a location renders the header and trailers only', () => {

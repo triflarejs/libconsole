@@ -39,6 +39,11 @@ export interface SpinnerContext {
   readonly timers?: ProgressTimers;
 }
 
+/** The module-level spinner factory, bound to the default reporter. */
+export function spinner(options?: SpinnerOptions): Spinner {
+  return getReporter().spinner(options);
+}
+
 /**
  * The single-line sibling of `loader` (spec §3.5).
  *
@@ -47,11 +52,6 @@ export interface SpinnerContext {
  * emitted. `json` mode emits start/update/settle events. Timers never survive `stop()`.
  * A settle call is terminal: a later settle is a no-op until `start()` is called again.
  */
-/** The module-level spinner factory, bound to the default reporter. */
-export function spinner(options?: SpinnerOptions): Spinner {
-  return getReporter().spinner(options);
-}
-
 export function createSpinner(context: SpinnerContext, options: SpinnerOptions = {}): Spinner {
   const { renderer, style, glyphs, theme } = context;
   const timers = context.timers ?? SYSTEM_TIMERS;
@@ -64,8 +64,8 @@ export function createSpinner(context: SpinnerContext, options: SpinnerOptions =
   }
   const rowContext = { style, glyphs, glyphGap: theme.spacing.glyphGap };
   const json = renderer.policy.json;
-  const quiet = renderer.mode === 'quiet';
-  const server = renderer.mode === 'server';
+  const quiet = renderer.policy.quiet;
+  const server = renderer.policy.server;
   const external = options.stream;
   const stream = external ?? renderer.stderr;
   const animate =

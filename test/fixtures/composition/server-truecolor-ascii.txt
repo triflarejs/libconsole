@@ -1,10 +1,10 @@
 [server · truecolor · ascii]
 
 --- stdout ---
-1970-01-01T00:00:01.000Z  info   [38;2;96;165;250mwarmup complete[0m
-1970-01-01T00:00:01.000Z  [38;2;167;139;250mv Installing dependencies[0m
-1970-01-01T00:00:01.000Z  step     [38;2;147;197;253m[38;2;139;148;166m[1/2][0m npm install[0m
-1970-01-01T00:00:01.000Z  ok       [38;2;52;211;153m214 packages in 3.1s[0m
+1970-01-01T00:00:01.000Z  info   [38;2;79;179;232mwarmup complete[0m
+1970-01-01T00:00:01.000Z  [38;2;63;199;176mv Installing dependencies[0m
+1970-01-01T00:00:01.000Z  step     [38;2;120;180;224m[38;2;139;148;166m[1/2][0m npm install[0m
+1970-01-01T00:00:01.000Z  ok       [38;2;70;196;135m214 packages in 3.1s[0m
 1970-01-01T00:00:01.000Z  ok     Build complete (14 files, 0 errors, 2
 warnings) in 1.42s
 [38;2;51;59;72m+[0m[38;2;51;59;72m-[0m [38;2;139;148;166mBuild report[0m [38;2;51;59;72m-------------[0m[38;2;51;59;72m+[0m
@@ -19,12 +19,12 @@ warnings) in 1.42s
 1970-01-01T00:00:01.000Z  warn   src/a.ts:2:7  W001: unused variable
   [38;2;90;99;115m=[0m [38;2;139;148;166mhint: remove the binding[0m
   [38;2;90;99;115m=[0m [38;2;139;148;166mnote: first introduced here[0m
-1970-01-01T00:00:01.000Z  info   [38;2;147;197;253m>[0m [38;2;231;234;240mCompile[0m
+1970-01-01T00:00:01.000Z  info   [38;2;120;180;224m>[0m [38;2;231;234;240mCompile[0m
 1970-01-01T00:00:01.000Z  info   Resolved 214 packages (0ms)
 1970-01-01T00:00:01.120Z  ok     Bundled 318 modules (120ms)
 1970-01-01T00:00:01.200Z  info   Compile complete
-1970-01-01T00:00:01.200Z  step   [38;2;147;197;253m>[0m [38;2;147;197;253mLinking[0m
-1970-01-01T00:00:01.250Z  ok     [38;2;52;211;153m+[0m [38;2;52;211;153mLinked[0m
+1970-01-01T00:00:01.200Z  step   [38;2;120;180;224m>[0m [38;2;120;180;224mLinking[0m
+1970-01-01T00:00:01.250Z  ok     [38;2;70;196;135m+[0m [38;2;70;196;135mLinked[0m
 ERR_NON_INTERACTIVE: "Configure deployment" requires an interactive terminal.
 --- prompt ---
 ERR_NON_INTERACTIVE: "Target" requires an interactive terminal.

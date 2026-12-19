@@ -1,6 +1,6 @@
 import { expect, test } from 'rstack/test';
 
-import { configure, getMode, getReporter, isInteractive, resetConfiguration } from '../../src/configure.ts';
+import { configure, getMode, getReporter, isInteractive } from '../../src/configure.ts';
 import { NonInteractiveError } from '../../src/core/errors.ts';
 import { createReporter } from '../../src/create-reporter.ts';
 import { diagnostic } from '../../src/diagnostics/diagnostic.ts';
@@ -53,12 +53,12 @@ test('branding compiles into the reporter theme', () => {
 });
 
 test('configure applies branding to the singleton reporter', () => {
-  resetConfiguration();
+  configure();
   configure({ branding: { name: 'Configured' }, color: false, glyphs: 'unicode' });
 
   expect(getReporter().theme.name).toBe('Configured');
 
-  resetConfiguration();
+  configure();
 });
 
 test('the reporter exposes the style for its color depth', () => {
@@ -157,7 +157,7 @@ test('a railed reporter keeps the rail and nested indentation through wrapping',
 });
 
 test('configure swaps the reporter behind the singletons', async () => {
-  resetConfiguration();
+  configure();
   const { out, err } = streams();
 
   configure({ mode: 'json', color: false, glyphs: 'unicode', stdout: out, stderr: err, columns: 60 });
@@ -170,11 +170,11 @@ test('configure swaps the reporter behind the singletons', async () => {
   expect(event['message']).toBe('hi');
 
   await getReporter().flush();
-  resetConfiguration();
+  configure();
 });
 
 test('quiet mode keeps warnings and errors only', () => {
-  resetConfiguration();
+  configure();
   const { out, err } = streams();
   configure({ mode: 'quiet', color: false, glyphs: 'unicode', stdout: out, stderr: err, columns: 60 });
 
@@ -189,11 +189,11 @@ test('quiet mode keeps warnings and errors only', () => {
   expect(err.text()).toContain('watch out');
   expect(out.text()).toContain('Build failed');
 
-  resetConfiguration();
+  configure();
 });
 
 test('the module wizard binds to the configured reporter', () => {
-  resetConfiguration();
+  configure();
   const { out, err } = streams();
   configure({ mode: 'compact', color: false, glyphs: 'unicode', stdout: out, stderr: err, columns: 60 });
 
@@ -205,11 +205,11 @@ test('the module wizard binds to the configured reporter', () => {
   expect(err.text()).toContain('◇ Configure deployment');
   expect(err.text()).toContain('◆ Ready to deploy');
 
-  resetConfiguration();
+  configure();
 });
 
 test('the module prompt throws when the mode forbids prompting', async () => {
-  resetConfiguration();
+  configure();
   const { out, err } = streams();
   configure({ mode: 'json', color: false, glyphs: 'unicode', stdout: out, stderr: err });
 
@@ -221,11 +221,11 @@ test('the module prompt throws when the mode forbids prompting', async () => {
   }
 
   expect(error instanceof NonInteractiveError).toBe(true);
-  resetConfiguration();
+  configure();
 });
 
 test('the module loader and spinner factories are reachable', () => {
-  resetConfiguration();
+  configure();
   const { out, err } = streams();
   configure({ mode: 'compact', color: false, glyphs: 'unicode', stdout: out, stderr: err, columns: 60 });
 
@@ -238,5 +238,5 @@ test('the module loader and spinner factories are reachable', () => {
   ticker.stop();
   expect(ticker.isSpinning).toBe(false);
 
-  resetConfiguration();
+  configure();
 });

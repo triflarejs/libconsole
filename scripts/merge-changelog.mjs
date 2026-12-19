@@ -124,8 +124,10 @@ const sections = [...merged.values()].sort((left, right) => compareVersions(righ
 const output = [preamble, ...sections.map((section) => section.body)].filter(Boolean).join('\n\n');
 
 writeFileSync(file, `${output}\n`);
+const first = sections[0]?.version;
+const last = sections.at(-1)?.version;
 console.log(
   sections.length === 0
     ? `merge-changelog: ${file} has no release sections`
-    : `merge-changelog: ${file} has ${sections.length} release section(s), ${sections[0].version} .. ${sections.at(-1).version}`,
+    : `merge-changelog: ${file} has ${sections.length} release section(s), ${first} .. ${last}`,
 );

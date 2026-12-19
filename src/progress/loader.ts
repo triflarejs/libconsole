@@ -1,5 +1,6 @@
 import { getReporter } from '../configure.ts';
 import { formatDuration } from '../core/format.ts';
+import { getModePolicy } from '../core/mode.ts';
 import type { LogLevel, OutputMode, SemanticRole, WritableLike } from '../core/types.ts';
 import type { LiveBlock } from '../render/live-block.ts';
 import { getRail } from '../render/rail.ts';
@@ -112,10 +113,10 @@ export function createLoader(context: LoaderContext, options: LoaderOptions = {}
     const railWidth = renderer.policy.chrome && getRail() !== null ? visibleWidth(glyphs.glyphs.rail) + 1 : 0;
     return Math.max(1, renderer.columns - theme.spacing.rightMargin - railWidth);
   }
-  const mode = options.mode ?? renderer.mode;
-  const json = mode === 'json';
-  const quiet = mode === 'quiet';
-  const server = mode === 'server';
+  const policy = getModePolicy(options.mode ?? renderer.mode);
+  const json = policy.json;
+  const quiet = policy.quiet;
+  const server = policy.server;
   // A caller-supplied stream cannot be controlled by the renderer, so it is never animated.
   const external = options.stream;
   const stream = external ?? renderer.stderr;
@@ -176,7 +177,8 @@ export function createLoader(context: LoaderContext, options: LoaderOptions = {}
 
   // Append form: one line, printed once, with the elapsed time in parentheses.
   function terminalRow(line: LoaderLine): string {
-    const body = `${style(glyphFor(line.level), roleFor(line.level))}${gap}${style(expandTabs(line.text), roleFor(line.level))}`;
+    const role = roleFor(line.level);
+    const body = `${style(glyphFor(line.level), role)}${gap}${style(expandTabs(line.text), role)}`;
     return `${body} (${style.muted(elapsedFor(line))})`;
   }
 
