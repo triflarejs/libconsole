@@ -32,8 +32,11 @@ jobs:
       - name: Build package
         run: npm run build
 
+      - name: Install PowerDocs
+        run: npm i @triflarejs/powerdocs
+
       - name: Build documentation site
-        run: node dist/cli/index.js build --config powerdocs.yaml
+        run: npx powerdocs build --config powerdocs.yaml
 
       - name: Configure GitHub Pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
@@ -41,7 +44,7 @@ jobs:
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
-          path: site-dist
+          path: docs-dist
 
   deploy:
     needs: build
