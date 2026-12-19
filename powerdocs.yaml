@@ -3,10 +3,10 @@ content:
   dir: docs
 output:
   dir: docs-dist
-  basePath: /
+  basePath: /libconsole
 site:
   # Set this to the deployed origin to get a sitemap and absolute URLs.
-  url: null
+  url: https://triflarejs.github.io
   nav:
     - /
     - title: Guides
